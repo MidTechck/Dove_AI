@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7f6">
+  <title>Dove AI | Owner Workspace</title>
+  <link rel="stylesheet" href="/public/qr.css?v=1.8.0">
+</head>
+<body>
+  <div class="workspace">
+    <aside class="sidebar">
+      <a class="brand" href="#overview" data-goto="overview">
+        <span class="brand-mark">D</span>
+        <span class="brand-copy"><strong>Dove AI</strong><small>OWNER WORKSPACE</small></span>
+      </a>
+      <div class="nav-label">WORKSPACE</div>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="nav-icon">▦</span>Overview</button>
+        <button class="nav-item" data-view="takeovers"><span class="nav-icon">◷</span>Human takeovers<span id="takeoverCount" class="nav-count">0</span></button>
+        <button class="nav-item" data-view="customers"><span class="nav-icon">♙</span>Customers</button>
+        <button class="nav-item" data-view="chat"><span class="nav-icon">▤</span>Chat with James</button>
+      </nav>
+      <div class="nav-label settings-label">CONNECTION</div>
+      <nav class="side-nav">
+        <button class="nav-item" data-view="whatsapp"><span class="nav-icon">◎</span>WhatsApp</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="sidebar-status"><span id="connectionDot" class="dot"></span><span><strong id="connectionLabel">Checking WhatsApp</strong><small>WhatsApp connection</small></span></div>
+        <div class="sidebar-foot">Dove AI · James</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="breadcrumb">Dove AI <span>/</span> <strong id="currentPage">Overview</strong></div></div>
+        <div class="topbar-right"><span class="live-indicator"><i></i> Live status</span><button id="reloadButton" class="icon-button" aria-label="Refresh dashboard" title="Refresh">↻</button></div>
+      </header>
+
+      <section id="view-overview" class="view">
+        <div class="page-heading"><div><p class="eyebrow">WORKSPACE</p><h1>Overview</h1><p class="page-description">A clear view of James and your customer activity.</p></div></div>
+        <div class="stats-grid">
+          <article class="stat-card"><div class="stat-top"><span>WhatsApp</span><span class="stat-symbol">◎</span></div><strong id="waStat">Checking</strong><small id="waDetail">Checking connection</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Active takeovers</span><span class="stat-symbol">◷</span></div><strong id="pauseStat">0</strong><small>Conversations waiting for staff</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Saved customers</span><span class="stat-symbol">♙</span></div><strong id="customerStat">0</strong><small>Customer profiles stored</small></article>
+          <article class="stat-card"><div class="stat-top"><span>Gemini</span><span class="stat-symbol">✳</span></div><strong id="geminiStat">Checking</strong><small id="geminiDetail">Checking configuration</small></article>
+        </div>
+        <div class="content-grid">
+          <article class="content-card">
+            <div class="card-heading"><div><h2>Customers needing attention</h2><p>Staff-controlled conversations</p></div><button class="link-button" data-goto="takeovers">View all <span>→</span></button></div>
+            <div id="overviewTakeovers" class="list"><p class="empty">No active takeovers.</p></div>
+          </article>
+          <article class="content-card quick-card">
+            <div class="card-heading"><div><h2>Quick access</h2><p>Go directly to a workspace</p></div></div>
+            <button class="quick-link" data-goto="customers"><span class="quick-icon">♙</span><span><strong>Customer records</strong><small>Search customers and view conversations</small></span><b>→</b></button>
+            <button class="quick-link" data-goto="chat"><span class="quick-icon">▤</span><span><strong>Chat with James</strong><small>Ask James about dashboard activity</small></span><b>→</b></button>
+            <button class="quick-link" data-goto="whatsapp"><span class="quick-icon">◎</span><span><strong>WhatsApp connection</strong><small>Pair or reconnect the account</small></span><b>→</b></button>
+          </article>
+        </div>
+      </section>
+
+      <section id="view-takeovers" class="view" hidden>
+        <div class="page-heading page-heading-row"><div><p class="eyebrow">CUSTOMER SUPPORT</p><h1>Human takeovers</h1><p class="page-description">James stays paused while staff handles a conversation. Resume him when staff is finished.</p></div><button id="resumeAllButton" class="button button-outline">Resume all</button></div>
+        <article class="content-card"><div class="card-heading"><div><h2>Paused conversations</h2><p>Each customer can be resumed separately.</p></div><span id="takeoverPageCount" class="soft-count">0 active</span></div><div id="takeoverList" class="list"><p class="empty">No active takeovers.</p></div></article>
+      </section>
+
+      <section id="view-customers" class="view" hidden>
+        <div class="page-heading"><div><p class="eyebrow">CUSTOMER RELATIONSHIPS</p><h1>Customers</h1><p class="page-description">Customer profiles and conversation history saved by James.</p></div></div>
+        <div class="customer-workspace">
+          <article class="content-card customer-directory"><div class="card-heading"><div><h2>Customer directory</h2><p id="directoryCount">Saved contacts</p></div></div><input id="customerSearch" class="search" placeholder="Search name or phone number" autocomplete="off"><div id="customerList" class="list customer-list"><p class="empty">Loading customers…</p></div></article>
+          <article id="conversationPanel" class="content-card conversation-panel"><div class="conversation-empty"><span>♙</span><strong>Select a customer</strong><p>Choose a customer to view their saved conversation.</p></div></article>
+        </div>
+      </section>
+
+      <section id="view-chat" class="view" hidden>
+        <div class="page-heading"><div><p class="eyebrow">OWNER ASSISTANT</p><h1>Chat with James</h1><p class="page-description">A private workspace chat for questions about dashboard activity.</p></div></div>
+        <article class="content-card owner-chat">
+          <div class="chat-header"><div class="james-avatar">J</div><div><strong>James</strong><small><i></i> Owner assistant</small></div><span class="private-label">PRIVATE CHAT</span></div>
+          <div id="ownerMessages" class="owner-messages"><div class="chat-bubble james">Hello. I'm James. What would you like to check?</div></div>
+          <form id="ownerChatForm" class="chat-form"><input id="ownerChatInput" maxlength="1800" placeholder="Message James…" autocomplete="off"><button class="button button-primary" type="submit">Send <span>→</span></button></form>
+          <p class="chat-note">This chat is separate from customer WhatsApp conversations. Use the takeover controls to resume James for a customer.</p>
+        </article>
+      </section>
+
+      <section id="view-whatsapp" class="view" hidden>
+        <div class="page-heading"><div><p class="eyebrow">ACCOUNT CONNECTION</p><h1>WhatsApp</h1><p class="page-description">Manage the WhatsApp account connected to James.</p></div><span id="waBadge" class="status-pill">STARTING</span></div>
+        <article class="content-card connection-card">
+          <div class="connection-heading"><div><h2>Connection status</h2><p id="waMessage">Waiting for connection status…</p></div><span id="connectionState" class="state-dot"></span></div>
+          <div class="qr-area"><div class="qr-placeholder">A QR code will appear here when a new pairing is required.</div><img id="qrImage" alt="WhatsApp pairing QR code" hidden></div>
+          <div class="connection-actions"><button id="reconnectButton" class="button button-outline">Reconnect saved session</button><button id="pairNewButton" class="button button-outline">Pair a new device</button></div>
+          <div class="connection-help"><strong>To link WhatsApp</strong><p>Open WhatsApp on the phone that owns the account, go to Linked Devices, select Link a Device, then scan the QR code shown here.</p></div>
+        </article>
+      </section>
+      <footer class="main-footer"><span>Dove AI</span><span>Owner workspace · Local network</span></footer>
+    </main>
+  </div>
+  <script src="/public/qr.js?v=1.8.0" defer></script>
+</body>
+</html>
